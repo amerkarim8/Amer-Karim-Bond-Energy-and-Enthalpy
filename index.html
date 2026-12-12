@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>عامر كريم · طاقة الروابط وحرارة التفاعل</title>
+<meta name="description" content="طاقات الروابط: مجموع طاقات الروابط المكسورة ناقص المتكونة، والتغير في المحتوى الحراري، وهل التفاعل طارد ولا ماص للحرارة.">
+<meta name="author" content="Amer Karim">
+<style>
+  :root { --ink:#4b3d57; --dim:#8d7f99; --pink:#c2648f; --lilac:#9b7ad0; --line:rgba(196,160,205,.32); --glass:rgba(255,255,255,.62); }
+  * { box-sizing:border-box; }
+  body {
+    margin:0; color:var(--ink); line-height:1.75;
+    font-family:"Segoe UI", Tahoma, "Noto Naskh Arabic", system-ui, sans-serif;
+    background:
+      radial-gradient(760px 520px at 88% -8%, #fbe0ee 0%, rgba(251,224,238,0) 62%),
+      radial-gradient(680px 520px at 6% 12%, #e6dcfb 0%, rgba(230,220,251,0) 60%),
+      radial-gradient(900px 700px at 50% 108%, #e3f0fd 0%, rgba(227,240,253,0) 65%),
+      linear-gradient(180deg, #fffafd 0%, #f8f3fe 52%, #f4f8ff 100%);
+    background-attachment:fixed;
+  }
+  header { max-width:880px; margin:0 auto; padding:44px 20px 6px; text-align:center; }
+  h1 { margin:0 0 8px; font-size:26px; font-weight:600; }
+  h1 span { color:var(--pink); }
+  .sub { margin:0 auto; max-width:680px; color:var(--dim); font-size:14.5px; }
+  main { max-width:880px; margin:0 auto; padding:8px 20px 40px; }
+  .card {
+    background:var(--glass); border:1px solid rgba(255,255,255,.9); border-radius:22px;
+    padding:20px 22px; margin:18px 0; box-shadow:0 12px 34px rgba(150,116,176,.13);
+    backdrop-filter:blur(14px) saturate(1.15); -webkit-backdrop-filter:blur(14px) saturate(1.15);
+  }
+  .card h2 { margin:0 0 2px; font-size:18px; font-weight:600; }
+  .card p.hint { margin:0 0 14px; color:var(--dim); font-size:13.5px; }
+  select, input[type=number] {
+    font-family:"Cascadia Mono", Consolas, "Courier New", monospace; font-size:15px; color:var(--ink);
+    background:rgba(255,255,255,.85); border:1px solid var(--line); border-radius:14px;
+    padding:9px 12px; direction:ltr; text-align:left;
+  }
+  select { font-family:inherit; direction:ltr; text-align:left; }
+  input[type=number] { width:80px; }
+  select:focus, input[type=number]:focus { outline:2px solid rgba(194,100,143,.35); outline-offset:1px; }
+  .row { display:flex; flex-wrap:wrap; gap:10px 16px; align-items:center; }
+  .brow { display:flex; gap:10px; align-items:center; margin-bottom:8px; }
+  .ltr { direction:ltr; unicode-bidi:isolate; font-family:"Cascadia Mono", Consolas, "Courier New", monospace; }
+  .out { display:grid; gap:10px; grid-template-columns:1fr; margin-top:14px; }
+  @media (min-width:680px) { .out.two { grid-template-columns:1fr 1fr; } .out.three { grid-template-columns:1fr 1fr 1fr; } .out.four { grid-template-columns:repeat(4,1fr); } }
+  .cell { background:rgba(255,255,255,.72); border:1px solid var(--line); border-radius:14px; padding:10px 14px; }
+  .cell .k { color:var(--dim); font-size:12.5px; }
+  .cell .v { font-size:17px; color:#5d4b6b; direction:ltr; text-align:left; font-family:"Cascadia Mono", Consolas, "Courier New", monospace; }
+  .cell .v b { color:var(--pink); font-weight:600; }
+  .msg { min-height:20px; font-size:13.5px; margin-top:10px; }
+  .msg.bad { color:#c2517a; }
+  .msg.good { color:#6f8f76; }
+  table.ref { width:100%; border-collapse:collapse; font-size:13.5px; }
+  table.ref td { border-bottom:1px solid var(--line); padding:5px 8px; }
+  table.ref td.n { text-align:left; direction:ltr; font-family:"Cascadia Mono", Consolas, "Courier New", monospace; }
+  footer { max-width:880px; margin:0 auto; padding:0 20px 44px; color:var(--dim); font-size:12.5px; text-align:center; }
+  @media (max-width:520px) { h1 { font-size:21px; } .card { padding:16px; border-radius:18px; } input[type=number] { width:64px; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>عامر كريم <span>· طاقة الروابط وحرارة التفاعل</span></h1>
+  <p class="sub">التفاعل بيكسر روابط ويبني غيرها. اللي بيتكسر بيكلف طاقة، واللي بيتكون بيرجّعها، والفرق بينهم هو حرارة التفاعل.</p>
+</header>
+
+<main>
+  <section class="card">
+    <h2>١. الروابط المكسورة (الطاقة الداخلة)</h2>
+    <p class="hint">اكتب عدد كل رابطة في المتفاعلات. سيب العدد صفر لو مش موجودة.</p>
+    <div id="brokenRows"></div>
+    <div class="out one">
+      <div class="cell"><div class="k">مجموع طاقات الروابط المكسورة (kJ/mol)</div><div class="v" id="brokenTotal">-</div></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>٢. الروابط المتكونة (الطاقة الخارجة)</h2>
+    <p class="hint">اكتب عدد كل رابطة في النواتج.</p>
+    <div id="formedRows"></div>
+    <div class="out one">
+      <div class="cell"><div class="k">مجموع طاقات الروابط المتكونة (kJ/mol)</div><div class="v" id="formedTotal">-</div></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>٣. التغير في المحتوى الحراري</h2>
+    <p class="hint"><span class="ltr">ΔH = Σ(bonds broken) − Σ(bonds formed)</span>: لو الناتج سالب التفاعل بيطلع حرارة.</p>
+    <div class="out three">
+      <div class="cell"><div class="k">ΔH (kJ/mol)</div><div class="v" id="dhOut">-</div></div>
+      <div class="cell"><div class="k">نوع التفاعل</div><div class="v" id="labelOut">-</div></div>
+      <div class="cell"><div class="k">الحرارة لكل مول</div><div class="v" id="heatOut">-</div></div>
+    </div>
+    <div class="msg" id="note"></div>
+  </section>
+
+  <section class="card">
+    <h2>٤. جدول طاقات الروابط</h2>
+    <p class="hint">متوسطات بالكيلوجول لكل مول، زي ما بتستخدمها المسائل. القيم بتختلف شوية من جدول لجدول، فالإجابة تقريبية.</p>
+    <table class="ref" id="refTable"></table>
+  </section>
+</main>
+
+<footer>
+  كل الأرقام من <span class="ltr">lib.js</span>، نفس الملف اللي الاختبارات بتشتغل عليه · مشروع من <b>عامر كريم</b> · <span class="ltr">MIT</span>
+</footer>
+
+<script src="lib.js?v=20261212"></script>
+<script>
+(function () {
+  function $(id) { return document.getElementById(id); }
+  function iso(t) { return '\u2066' + t + '\u2069'; }
+  function fmt(v) {
+    if (Object.is(v, -0)) v = 0;
+    if (Math.abs(v) < 1e-9) return '0';
+    return String(Number(v.toPrecision(6)));
+  }
+  function good(text) { var n = $('note'); n.textContent = text; n.className = 'msg good'; }
+  function bad(err) { var n = $('note'); n.textContent = err.message; n.className = 'msg bad'; }
+
+  var bonds = BondEnergy.bonds();
+
+  function buildRows(host, prefix, preset) {
+    for (var i = 0; i < 3; i++) {
+      var wrap = document.createElement('div');
+      wrap.className = 'brow';
+      var sel = document.createElement('select');
+      sel.id = prefix + (i + 1);
+      bonds.forEach(function (b) {
+        var o = document.createElement('option');
+        o.value = b.name; o.textContent = b.name + '  (' + b.energy + ')';
+        sel.appendChild(o);
+      });
+      sel.value = preset[i].bond;
+      var num = document.createElement('input');
+      num.type = 'number'; num.min = '0'; num.step = '1';
+      num.id = prefix + 'n' + (i + 1);
+      num.value = preset[i].count;
+      wrap.appendChild(sel); wrap.appendChild(num);
+      host.appendChild(wrap);
+      sel.addEventListener('change', run);
+      num.addEventListener('input', run);
+    }
+  }
+
+  buildRows($('brokenRows'), 'b', [{ bond: 'C-H', count: 4 }, { bond: 'O=O', count: 2 }, { bond: 'C-C', count: 0 }]);
+  buildRows($('formedRows'), 'f', [{ bond: 'C=O', count: 2 }, { bond: 'O-H', count: 4 }, { bond: 'C-C', count: 0 }]);
+
+  var table = $('refTable');
+  bonds.forEach(function (b) {
+    var tr = document.createElement('tr');
+    var a = document.createElement('td'); a.className = 'n'; a.textContent = b.name;
+    var c = document.createElement('td'); c.className = 'n'; c.textContent = b.energy;
+    tr.appendChild(a); tr.appendChild(c); table.appendChild(tr);
+  });
+
+  function collect(prefix) {
+    return [1, 2, 3].map(function (i) {
+      return { bond: $(prefix + i).value, count: $(prefix + 'n' + i).value };
+    });
+  }
+
+  function run() {
+    try {
+      var r = BondEnergy.reaction(collect('b'), collect('f'));
+      $('brokenTotal').innerHTML = '<b>' + fmt(r.broken.total) + '</b>';
+      $('formedTotal').innerHTML = '<b>' + fmt(r.formed.total) + '</b>';
+      $('dhOut').innerHTML = '<b>' + fmt(r.enthalpy) + '</b>';
+      $('labelOut').textContent = r.label;
+      $('heatOut').textContent = fmt(Math.abs(r.enthalpy));
+      good('المكسور ' + iso(fmt(r.broken.total) + ' kJ/mol') + ' والمتكون ' + iso(fmt(r.formed.total) + ' kJ/mol') + '، فـ ΔH = ' + iso(fmt(r.enthalpy) + ' kJ/mol') + ' والتفاعل ' + r.label + '.');
+    } catch (e) { bad(e); }
+  }
+
+  run();
+})();
+</script>
+</body>
+</html>
