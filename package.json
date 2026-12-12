@@ -1,0 +1,10 @@
+{
+  "name": "amer-karim-bond-energy-and-enthalpy",
+  "version": "1.0.0",
+  "description": "Bond enthalpies in Arabic: the bonds broken minus the bonds formed, the enthalpy change of a reaction, and whether it gives out or takes in heat",
+  "main": "lib.js",
+  "scripts": { "test": "node --test" },
+  "keywords": ["chemistry", "bond energy", "enthalpy", "arabic", "thanawiya"],
+  "author": "Amer Karim",
+  "license": "MIT"
+}
